@@ -1,0 +1,86 @@
+
+> habit_tracker@0.1.0 dev
+> next dev
+
+▲ Next.js 16.2.9 (Turbopack)
+- Local:         http://localhost:3000
+- Network:       http://192.168.86.25:3000
+- Environments: .env.local
+✓ Ready in 2.4s
+
+ GET /login 200 in 2.6s (next.js: 2.4s, proxy.ts: 8ms, application-code: 174ms)
+Error [AuthApiError]: Invalid Refresh Token: Refresh Token Not Found
+    at ignore-listed frames {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+Error [AuthApiError]: Invalid Refresh Token: Refresh Token Not Found
+    at ignore-listed frames {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+Error [AuthApiError]: Invalid Refresh Token: Refresh Token Not Found
+    at ignore-listed frames {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+Error [AuthApiError]: Invalid Refresh Token: Refresh Token Not Found
+    at ignore-listed frames {
+  __isAuthError: true,
+  status: 400,
+  code: 'refresh_token_not_found'
+}
+ GET /login 200 in 146ms (next.js: 4ms, proxy.ts: 103ms, application-code: 38ms)
+ POST /login 200 in 340ms (next.js: 3ms, proxy.ts: 5ms, application-code: 332ms)
+  └─ ƒ signIn({"error":null}, {}) in 321ms app/actions/auth.ts
+ POST /login 200 in 347ms (next.js: 3ms, proxy.ts: 4ms, application-code: 340ms)
+  └─ ƒ signIn({"error":"Invalid email or password."}, {}) in 335ms app/actions/auth.ts
+ POST /login 200 in 262ms (next.js: 3ms, proxy.ts: 5ms, application-code: 254ms)
+  └─ ƒ signIn({"error":"Invalid email or password."}, {}) in 248ms app/actions/auth.ts
+ GET /login 200 in 44ms (next.js: 4ms, proxy.ts: 7ms, application-code: 34ms)
+ POST /login 200 in 629ms (next.js: 3ms, proxy.ts: 7ms, application-code: 619ms)
+  └─ ƒ signIn({"error":null}, {}) in 612ms app/actions/auth.ts
+ GET / 200 in 1189ms (next.js: 444ms, proxy.ts: 68ms, application-code: 677ms)
+ POST /login 303 in 1572ms (next.js: 3ms, proxy.ts: 4ms, application-code: 1565ms)
+  └─ ƒ signIn({"error":"Invalid email or password."}, {}) in 362ms app/actions/auth.ts
+ GET /login 200 in 376ms (next.js: 4ms, proxy.ts: 241ms, application-code: 130ms)
+ GET / 200 in 320ms (next.js: 3ms, proxy.ts: 62ms, application-code: 256ms)
+ POST /login 303 in 643ms (next.js: 2ms, proxy.ts: 141ms, application-code: 500ms)
+  └─ ƒ signIn({"error":null}, {}) in 171ms app/actions/auth.ts
+ POST / 200 in 995ms (next.js: 2ms, proxy.ts: 300ms, application-code: 692ms)
+  └─ ƒ addHabit("Make Bed") in 336ms app/actions/habits.ts
+ POST / 200 in 802ms (next.js: 10ms, proxy.ts: 212ms, application-code: 580ms)
+  └─ ƒ addHabit("Skin Care") in 272ms app/actions/habits.ts
+ POST / 200 in 564ms (next.js: 21ms, proxy.ts: 86ms, application-code: 457ms)
+  └─ ƒ addHabit("Meds") in 211ms app/actions/habits.ts
+ POST / 200 in 655ms (next.js: 7ms, proxy.ts: 196ms, application-code: 451ms)
+  └─ ƒ addHabit("1 Leetcode problem") in 165ms app/actions/habits.ts
+ POST / 200 in 501ms (next.js: 6ms, proxy.ts: 85ms, application-code: 410ms)
+  └─ ƒ addHabit("Gym") in 173ms app/actions/habits.ts
+ POST / 200 in 816ms (next.js: 7ms, proxy.ts: 252ms, application-code: 557ms)
+  └─ ƒ addHabit("1 Gallon of Water") in 255ms app/actions/habits.ts
+ POST / 200 in 638ms (next.js: 4ms, proxy.ts: 129ms, application-code: 504ms)
+  └─ ƒ addHabit("Read 10 Pages") in 188ms app/actions/habits.ts
+ POST / 200 in 603ms (next.js: 10ms, proxy.ts: 141ms, application-code: 452ms)
+  └─ ƒ addHabit("Night Stretch") in 143ms app/actions/habits.ts
+ POST / 200 in 682ms (next.js: 11ms, proxy.ts: 187ms, application-code: 484ms)
+  └─ ƒ toggleCompletion("091df5dd-02c0-4707-9aae-bf377ea1b4d8", "2026-06-18", true) in 179ms app/actions/habits.ts
+ GET / 200 in 819ms (next.js: 8ms, proxy.ts: 158ms, application-code: 653ms)
+ GET /login 200 in 253ms (next.js: 7ms, proxy.ts: 101ms, application-code: 145ms)
+ GET / 200 in 397ms (next.js: 7ms, proxy.ts: 87ms, application-code: 302ms)
+ GET / 200 in 297ms (next.js: 6ms, proxy.ts: 86ms, application-code: 205ms)
+ POST / 200 in 753ms (next.js: 21ms, proxy.ts: 249ms, application-code: 483ms)
+  └─ ƒ toggleCompletion("17665fef-9170-4a72-b6f7-5c99d2f952d2", "2026-06-18", true) in 187ms app/actions/habits.ts
+ POST / 200 in 509ms (next.js: 10ms, proxy.ts: 73ms, application-code: 426ms)
+  └─ ƒ toggleCompletion("17665fef-9170-4a72-b6f7-5c99d2f952d2", "2026-06-18", false) in 162ms app/actions/habits.ts
+ POST / 200 in 524ms (next.js: 4ms, proxy.ts: 82ms, application-code: 437ms)
+  └─ ƒ archiveHabit("17665fef-9170-4a72-b6f7-5c99d2f952d2") in 159ms app/actions/habits.ts
+ POST / 200 in 766ms (next.js: 4ms, proxy.ts: 318ms, application-code: 444ms)
+  └─ ƒ addHabit("Morning Skin Care") in 166ms app/actions/habits.ts
+ POST / 200 in 489ms (next.js: 8ms, proxy.ts: 79ms, application-code: 403ms)
+  └─ ƒ addHabit("Night Skin Care") in 156ms app/actions/habits.ts
+ POST / 200 in 842ms (next.js: 7ms, proxy.ts: 316ms, application-code: 519ms)
+  └─ ƒ addHabit("3 Job Apps") in 184ms app/actions/habits.ts

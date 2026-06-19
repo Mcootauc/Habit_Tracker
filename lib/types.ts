@@ -1,0 +1,16 @@
+// Shapes passed from the server page to the Momentum client component.
+
+export type HabitModel = {
+  id: string;
+  name: string;
+  /** PT calendar date key (YYYY-MM-DD) the habit was created. */
+  createdKey: string;
+  /** PT date key the habit was archived, or null if still active. */
+  archivedKey: string | null;
+};
+
+export type CompletionModel = {
+  habitId: string;
+  /** PT calendar date key (YYYY-MM-DD). */
+  date: string;
+};
