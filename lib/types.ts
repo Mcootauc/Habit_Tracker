@@ -14,3 +14,10 @@ export type CompletionModel = {
   /** PT calendar date key (YYYY-MM-DD). */
   date: string;
 };
+
+export type MoodModel = {
+  /** PT calendar date key (YYYY-MM-DD). */
+  date: string;
+  /** Integer 1-10. */
+  score: number;
+};
