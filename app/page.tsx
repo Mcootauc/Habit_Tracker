@@ -2,7 +2,7 @@ import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
 import { todayPT, toPTDateKey } from "@/lib/date";
 import { ACCENT, GLOW, PULSE_ON_COMPLETE } from "@/lib/constants";
-import type { HabitModel, CompletionModel } from "@/lib/types";
+import type { HabitModel, CompletionModel, MoodModel } from "@/lib/types";
 import Momentum from "@/components/Momentum";
 
 export default async function Home() {
@@ -15,12 +15,13 @@ export default async function Home() {
     redirect("/login");
   }
 
-  const [{ data: habitRows }, { data: completionRows }] = await Promise.all([
+  const [{ data: habitRows }, { data: completionRows }, { data: moodRows }] = await Promise.all([
     supabase
       .from("habits")
       .select("id, name, created_at, archived_at")
       .order("created_at", { ascending: true }),
     supabase.from("completions").select("habit_id, date"),
+    supabase.from("moods").select("date, score"),
   ]);
 
   const habits: HabitModel[] = (habitRows ?? []).map((h) => ({
@@ -36,10 +37,16 @@ export default async function Home() {
     date: c.date as string,
   }));
 
+  const moods: MoodModel[] = (moodRows ?? []).map((m) => ({
+    date: m.date as string,
+    score: m.score as number,
+  }));
+
   return (
     <Momentum
       habits={habits}
       completions={completions}
+      moods={moods}
       todayKey={todayPT()}
       accent={ACCENT}
       glow={GLOW}

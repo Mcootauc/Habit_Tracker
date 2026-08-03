@@ -13,11 +13,14 @@ import {
   MONTH_NAMES,
 } from "@/lib/date";
 import { addHabit, archiveHabit, toggleCompletion } from "@/app/actions/habits";
-import type { HabitModel, CompletionModel } from "@/lib/types";
+import { setMood, clearMood } from "@/app/actions/mood";
+import type { HabitModel, CompletionModel, MoodModel } from "@/lib/types";
+import { MOOD_COLORS, MOOD_LABELS, DEFAULT_MOOD } from "@/lib/constants";
 
 type Props = {
   habits: HabitModel[];
   completions: CompletionModel[];
+  moods: MoodModel[];
   todayKey: string;
   accent: string;
   glow: string;
@@ -72,6 +75,7 @@ const ck = (habitId: string, dateKey: string) => habitId + "|" + dateKey;
 export default function Momentum({
   habits: habitsProp,
   completions: completionsProp,
+  moods: moodsProp,
   todayKey,
   accent,
   glow,
@@ -84,13 +88,22 @@ export default function Momentum({
   const [done, setDone] = useState<Set<string>>(
     () => new Set(completionsProp.map((c) => ck(c.habitId, c.date))),
   );
+  const [moodMap, setMoodMap] = useState<Map<string, number>>(
+    () => new Map(moodsProp.map((m) => [m.date, m.score]))
+  );
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setHabits(habitsProp);
   }, [habitsProp]);
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setDone(new Set(completionsProp.map((c) => ck(c.habitId, c.date))));
   }, [completionsProp]);
+  useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setMoodMap(new Map(moodsProp.map((m) => [m.date, m.score])));
+  }, [moodsProp]);
 
   const [selectedKey, setSelectedKey] = useState(todayKey);
   const [weekStartKey, setWeekStartKey] = useState(() => weekStartOf(todayKey));
@@ -103,6 +116,7 @@ export default function Momentum({
   const pulseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setNowStr(fmtNow());
     const t = setInterval(() => setNowStr(fmtNow()), 1000);
     return () => {
@@ -122,7 +136,6 @@ export default function Momentum({
       const c = active.filter((h) => done.has(ck(h.id, key))).length;
       return Math.round((c / active.length) * 100);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [habits, done]);
 
   const streak = useMemo(() => {
@@ -204,6 +217,32 @@ export default function Momentum({
     );
     startTransition(async () => {
       await archiveHabit(id);
+    });
+  };
+
+  const moodFor = (key: string) => {
+    const loggedScore = moodMap.get(key);
+    return {
+      score: loggedScore ?? DEFAULT_MOOD,
+      logged: loggedScore !== undefined,
+    };
+  };
+
+  const rateMood = (score: number) => {
+    if (isFuture(selectedKey)) return;
+    const current = moodMap.get(selectedKey);
+    const clearing = current === score;
+
+    setMoodMap((prev) => {
+      const next = new Map(prev);
+      if (clearing) next.delete(selectedKey);
+      else next.set(selectedKey, score);
+      return next;
+    });
+
+    startTransition(async () => {
+      if (clearing) await clearMood(selectedKey);
+      else await setMood(selectedKey, score);
     });
   };
 
@@ -364,6 +403,7 @@ export default function Momentum({
   for (let c = 0; c < 5; c++) {
     const colStart = addDays(startWk, 7 * c);
     const days = [];
+    const moodDays = [];
     for (let i = 0; i < 7; i++) {
       const key = addDays(colStart, i);
       const future = isFuture(key);
@@ -379,22 +419,62 @@ export default function Momentum({
         glw = "none";
         op = "0.5";
       }
+
+      let ringBorder = border;
+      let ringGlw = glw;
       if (key === todayKey) {
-        border = "1px solid " + hexA(glow, 0.75);
-        glw = (glw === "none" ? "" : glw + ", ") + "0 0 0 1px " + hexA(glow, 0.3);
+        ringBorder = "1px solid " + hexA(glow, 0.75);
+        ringGlw = (glw === "none" ? "" : glw + ", ") + "0 0 0 1px " + hexA(glow, 0.3);
       }
+
       days.push({
         key,
         bg,
-        border,
-        glow: glw,
+        border: ringBorder,
+        glow: ringGlw,
         op,
         title: monName(key) + " " + dayNum(key) + " · " + dpct + "%",
       });
+
+      // Mood heatmap cell
+      const m = moodFor(key);
+      let mBg = MOOD_COLORS[m.score as number] as string;
+      let mBorder = "1px solid transparent";
+      let mGlw = "none";
+      let mOp = m.logged ? "1" : "0.4";
+      let mTitle = `${monName(key)} ${dayNum(key)} · ${MOOD_LABELS[m.score]} · ${m.score}${m.logged ? "" : " (not logged)"}`;
+      let mCursor = "default";
+
+      if (future) {
+        mBg = "rgba(255,255,255,0.015)";
+        mBorder = "1px solid rgba(59,130,246,0.04)";
+        mGlw = "none";
+        mOp = "0.5";
+        mTitle = `${monName(key)} ${dayNum(key)} · —`;
+        mCursor = "not-allowed";
+      }
+
+      let mRingBorder = mBorder;
+      let mRingGlw = mGlw;
+      if (key === todayKey) {
+        mRingBorder = "1px solid " + hexA(glow, 0.75);
+        mRingGlw = (mGlw === "none" ? "" : mGlw + ", ") + "0 0 0 1px " + hexA(glow, 0.3);
+      }
+
+      moodDays.push({
+        key,
+        bg: mBg,
+        border: mRingBorder,
+        glow: mRingGlw,
+        op: mOp,
+        title: mTitle,
+        cursor: mCursor,
+      });
     }
-    heatCols.push({ key: colStart, days });
+    heatCols.push({ key: colStart, days, moodDays });
   }
   const heatLegend = [0, 22, 50, 80, 100].map((p) => intensity(p, accent, glow));
+  const moodLegend = [1, 3, 5, 8, 10].map((s) => MOOD_COLORS[s as number] as string);
 
   // Weekly bars (displayed week)
   const weekBars = [];
@@ -741,6 +821,8 @@ export default function Momentum({
           </div>
         </div>
 
+
+
         {/* Selected-day progress card */}
         <section
           style={{
@@ -835,6 +917,95 @@ export default function Momentum({
                 transition: "width .6s cubic-bezier(.4,0,.2,1), box-shadow .6s",
               }}
             />
+          </div>
+        </section>
+
+        {/* Mood input */}
+        <section style={{ marginTop: 32 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 12,
+            }}
+          >
+            <div
+              style={{
+                fontSize: 16,
+                fontWeight: 600,
+                letterSpacing: "-0.01em",
+                color: "#F1F5FB",
+              }}
+            >
+              How was {isToday ? "today" : `${monName(selectedKey)} ${dayNum(selectedKey)}`}?
+            </div>
+            <div
+              style={{
+                fontFamily: "'Geist Mono', monospace",
+                fontSize: 10,
+                letterSpacing: "0.12em",
+                color: "#8B95A4",
+              }}
+            >
+              {(() => {
+                const m = moodFor(selectedKey);
+                if (!m.logged) return "NOT RATED";
+                return `${MOOD_LABELS[m.score]} · ${m.score}`;
+              })()}
+            </div>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              gap: 6,
+              opacity: isFuture(selectedKey) ? 0.3 : 1,
+              pointerEvents: isFuture(selectedKey) ? "none" : "auto",
+              cursor: isFuture(selectedKey) ? "not-allowed" : "auto",
+            }}
+          >
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => {
+              const isSelected = moodFor(selectedKey).logged && moodFor(selectedKey).score === score;
+              const color = MOOD_COLORS[score as number] as string;
+              const textColor = isSelected ? (score >= 8 ? "#0A0E1A" : "#EAF2FF") : "#8B95A4";
+
+              return (
+                <button
+                  key={score}
+                  onClick={() => rateMood(score)}
+                  style={{
+                    flex: 1,
+                    height: 42,
+                    borderRadius: 9,
+                    background: isSelected ? color : "rgba(17,24,39,0.5)",
+                    border: isSelected ? `1px solid ${color}` : "1px solid rgba(59,130,246,0.14)",
+                    color: textColor,
+                    boxShadow: isSelected ? `0 0 14px ${hexA(color as string, 0.4)}` : "none",
+                    fontFamily: "'Geist Mono', monospace",
+                    fontSize: 13,
+                    fontWeight: isSelected ? 600 : 400,
+                    cursor: "pointer",
+                    transition: "all .2s",
+                  }}
+                  onMouseEnter={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.borderColor = accentBorder;
+                      e.currentTarget.style.color = "#EAF2FF";
+                      e.currentTarget.style.background = "rgba(17,24,39,0.9)";
+                    }
+                  }}
+                  onMouseLeave={(e) => {
+                    if (!isSelected) {
+                      e.currentTarget.style.borderColor = "rgba(59,130,246,0.14)";
+                      e.currentTarget.style.color = "#8B95A4";
+                      e.currentTarget.style.background = "rgba(17,24,39,0.5)";
+                    }
+                  }}
+                >
+                  {score}
+                </button>
+              );
+            })}
           </div>
         </section>
 
@@ -1125,9 +1296,8 @@ export default function Momentum({
                 padding: "9px 14px",
                 borderRadius: 11,
                 background: hasStreak ? hexA(accent, 0.1) : "rgba(255,255,255,0.02)",
-                border: `1px solid ${
-                  hasStreak ? hexA(glow, 0.4) : "rgba(59,130,246,0.12)"
-                }`,
+                border: `1px solid ${hasStreak ? hexA(glow, 0.4) : "rgba(59,130,246,0.12)"
+                  }`,
                 boxShadow: hasStreak ? "0 0 18px " + hexA(glow, 0.18) : "none",
               }}
             >
@@ -1236,6 +1406,90 @@ export default function Momentum({
                         border: d.border,
                         boxShadow: d.glow,
                         opacity: d.op,
+                      }}
+                    />
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Mood Heatmap */}
+          <div
+            style={{
+              marginTop: 14,
+              padding: "20px 22px",
+              borderRadius: 14,
+              background: "#111827",
+              border: "1px solid rgba(59,130,246,0.12)",
+            }}
+          >
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between",
+                gap: 12,
+              }}
+            >
+              <span
+                style={{
+                  fontFamily: "'Geist Mono', monospace",
+                  fontSize: 10,
+                  letterSpacing: "0.16em",
+                  color: "#5C6675",
+                }}
+              >
+                MOOD HEATMAP
+              </span>
+              <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                <span style={legendLabel}>LOW</span>
+                <div style={{ display: "flex", gap: 3 }}>
+                  {moodLegend.map((bg, i) => (
+                    <div
+                      key={i}
+                      style={{
+                        width: 11,
+                        height: 11,
+                        borderRadius: 3,
+                        background: bg ?? "transparent",
+                        border: "1px solid transparent",
+                      }}
+                    />
+                  ))}
+                </div>
+                <span style={legendLabel}>HIGH</span>
+              </div>
+            </div>
+            <div
+              className="mtm-strip"
+              style={{
+                marginTop: 16,
+                display: "flex",
+                gap: 5,
+                overflowX: "auto",
+                paddingBottom: 4,
+              }}
+            >
+              {heatCols.map((col) => (
+                <div
+                  key={col.key}
+                  style={{ display: "flex", flexDirection: "column", gap: 5 }}
+                >
+                  {col.moodDays.map((d) => (
+                    <div
+                      key={d.key}
+                      title={d.title}
+                      style={{
+                        width: 15,
+                        height: 15,
+                        flex: "0 0 auto",
+                        borderRadius: 3,
+                        background: d.bg,
+                        border: d.border,
+                        boxShadow: d.glow,
+                        opacity: d.op,
+                        cursor: d.cursor,
                       }}
                     />
                   ))}
@@ -1397,7 +1651,7 @@ export default function Momentum({
               </span>
             </div>
             <div style={{ marginTop: 3, fontSize: 13, color: "#5C6675" }}>
-              AI-generated insights across your week.
+              AI-generated insights across your habits and mood.
             </div>
           </div>
           <button
