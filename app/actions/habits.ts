@@ -1,21 +1,12 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient } from "@/lib/supabase/server";
+import { createClient, requireUser } from "@/lib/supabase/server";
 import { todayPT } from "@/lib/date";
 
 export type ActionResult = { ok: boolean; error?: string };
 
 const DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
-
-async function requireUser() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) throw new Error("Unauthorized");
-  return { supabase, user };
-}
 
 /** Add a habit. Only valid "today" — created_at = now() makes this inherent. */
 export async function addHabit(name: string): Promise<ActionResult> {

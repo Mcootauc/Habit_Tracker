@@ -30,3 +30,16 @@ export async function createClient() {
     },
   );
 }
+
+/**
+ * Helper to ensure the user is logged in before performing a server action.
+ * Throws if unauthorized.
+ */
+export async function requireUser() {
+  const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) throw new Error("Unauthorized");
+  return { supabase, user };
+}

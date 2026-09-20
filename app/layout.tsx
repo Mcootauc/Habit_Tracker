@@ -1,4 +1,6 @@
+import "highlight.js/styles/github-dark.css";
 import type { Metadata } from "next";
+import { NotesTopBar } from "@/components/notes/NotesTopBar";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -25,7 +27,10 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <NotesTopBar />
+        {children}
+      </body>
     </html>
   );
 }

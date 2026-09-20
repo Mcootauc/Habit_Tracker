@@ -21,3 +21,13 @@ export type MoodModel = {
   /** Integer 1-10. */
   score: number;
 };
+
+export type Note = {
+  id: string;
+  short_id: number;
+  title: string;
+  content: string;
+  starred: boolean;
+  created_at: string;
+  updated_at: string;
+};
