@@ -17,7 +17,7 @@ export default function LoginForm() {
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11,
             letterSpacing: "0.14em",
-            color: "#5C6675",
+            color: "#7D8899",
           }}
         >
           EMAIL
@@ -37,7 +37,7 @@ export default function LoginForm() {
             fontFamily: "'Geist Mono', monospace",
             fontSize: 11,
             letterSpacing: "0.14em",
-            color: "#5C6675",
+            color: "#7D8899",
           }}
         >
           PASSWORD
@@ -95,7 +95,7 @@ export default function LoginForm() {
 const inputStyle: React.CSSProperties = {
   padding: "13px 14px",
   borderRadius: 11,
-  background: "rgba(17,24,39,0.55)",
+  background: "rgba(44,56,80,0.55)",
   border: `1px solid ${accentA(0.22)}`,
   color: "#E5E9F0",
   fontFamily: "'Geist', sans-serif",

@@ -261,7 +261,7 @@ export default function Momentum({
   const g = pct / 100;
   const fillShadow =
     pct > 0 ? `0 0 ${7 + g * 24}px ${hexA(glow, 0.22 + g * 0.5)}` : "none";
-  const pctColor = total === 0 ? "#39424F" : allComplete ? glow : "#EAF2FF";
+  const pctColor = total === 0 ? "#4D586B" : allComplete ? glow : "#EAF2FF";
   const pctGlow = allComplete ? "0 0 22px " + hexA(glow, 0.55) : "none";
 
   // Week strip cells
@@ -277,9 +277,9 @@ export default function Momentum({
       glw = "none",
       op = "1",
       cursor = "pointer",
-      dowCol = "#4F5867",
-      dayCol = "#9AA4B2",
-      monCol = "#3C4452",
+      dowCol = "#6A7587",
+      dayCol = "#B0BAC7",
+      monCol = "#525E72",
       barBg = inten.bg,
       barGlow = inten.glow;
     if (future) {
@@ -299,7 +299,7 @@ export default function Momentum({
     } else if (isTd) {
       border = "1px solid " + hexA(accent, 0.34);
       dayCol = "#CBD5E1";
-      dowCol = "#6B7585";
+      dowCol = "#8994A5";
     }
     weekCells.push({
       key,
@@ -365,12 +365,12 @@ export default function Momentum({
     const isTd = key === todayKey;
     let bg = "transparent",
       border = `1px solid ${accentA(0.07)}`,
-      col = "#9AA4B2",
+      col = "#B0BAC7",
       glw = "none",
       op = "1",
       cursor = "pointer";
     if (future) {
-      col = "#39424F";
+      col = "#4D586B";
       op = "0.4";
       cursor = "not-allowed";
       border = "1px solid transparent";
@@ -505,8 +505,8 @@ export default function Momentum({
       glow: glw,
       dowLetter: dowName(key).charAt(0),
       valLabel: future ? "" : bpct > 0 ? String(bpct) : "",
-      valCol: isSel ? glow : "#5C6675",
-      dayCol: isSel ? glow : key === todayKey ? "#9AA4B2" : "#4F5867",
+      valCol: isSel ? glow : "#7D8899",
+      dayCol: isSel ? glow : key === todayKey ? "#B0BAC7" : "#6A7587",
     });
   }
 
@@ -525,12 +525,12 @@ export default function Momentum({
   const navEnter = (e: React.MouseEvent<HTMLElement>) => {
     e.currentTarget.style.borderColor = accentBorder;
     e.currentTarget.style.color = "#EAF2FF";
-    e.currentTarget.style.background = "rgba(17,24,39,0.9)";
+    e.currentTarget.style.background = "rgba(44,56,80,0.9)";
   };
   const navLeave = (e: React.MouseEvent<HTMLElement>) => {
     e.currentTarget.style.borderColor = accentA(0.14);
-    e.currentTarget.style.color = "#8B95A4";
-    e.currentTarget.style.background = "rgba(17,24,39,0.5)";
+    e.currentTarget.style.color = "#A3ADBB";
+    e.currentTarget.style.background = "rgba(44,56,80,0.5)";
   };
 
   return (
@@ -539,7 +539,7 @@ export default function Momentum({
         minHeight: "100vh",
         flex: 1,
         background:
-          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgba(10,14,26,0) 55%), #0A0E1A`,
+          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgb(var(--background-rgb) / 0) 55%), var(--background)`,
         color: "#E5E9F0",
         fontFamily: "'Geist', system-ui, -apple-system, sans-serif",
         WebkitFontSmoothing: "antialiased",
@@ -586,7 +586,7 @@ export default function Momentum({
               fontFamily: "'Geist Mono', monospace",
               fontSize: 12.5,
               letterSpacing: "0.04em",
-              color: "#5C6675",
+              color: "#7D8899",
             }}
           >
             {nowStr}
@@ -612,7 +612,7 @@ export default function Momentum({
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 12,
                 letterSpacing: "0.14em",
-                color: "#8B95A4",
+                color: "#A3ADBB",
               }}
             >
               {weekRangeLabel}
@@ -635,7 +635,7 @@ export default function Momentum({
               <button
                 onClick={toggleCal}
                 title="Open calendar"
-                style={{ ...navBtn, color: calOpen ? glow : "#8B95A4" }}
+                style={{ ...navBtn, color: calOpen ? glow : "#A3ADBB" }}
               >
                 <CalendarIcon />
               </button>
@@ -654,7 +654,7 @@ export default function Momentum({
                       width: 300,
                       padding: "16px 16px 18px",
                       borderRadius: 14,
-                      background: "#0E1424",
+                      background: "#29344B",
                       border: `1px solid ${accentA(0.22)}`,
                       boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
                     }}
@@ -829,7 +829,7 @@ export default function Momentum({
             marginTop: 18,
             padding: "22px 24px 24px",
             borderRadius: 14,
-            background: "#111827",
+            background: "var(--surface)",
             border: `1px solid ${accentA(0.12)}`,
           }}
         >
@@ -847,7 +847,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 11,
                   letterSpacing: "0.16em",
-                  color: "#5C6675",
+                  color: "#7D8899",
                 }}
               >
                 {selLabel}
@@ -860,7 +860,7 @@ export default function Momentum({
                   gap: 10,
                 }}
               >
-                <span style={{ fontSize: 14, color: "#9AA4B2" }}>{countStr}</span>
+                <span style={{ fontSize: 14, color: "#B0BAC7" }}>{countStr}</span>
                 {allComplete && (
                   <span
                     style={{
@@ -892,7 +892,7 @@ export default function Momentum({
               }}
             >
               {pct}
-              <span style={{ fontSize: 24, color: "#3F4858", textShadow: "none" }}>
+              <span style={{ fontSize: 24, color: "#5A6579", textShadow: "none" }}>
                 %
               </span>
             </div>
@@ -945,7 +945,7 @@ export default function Momentum({
                 fontFamily: "'Geist Mono', monospace",
                 fontSize: 10,
                 letterSpacing: "0.12em",
-                color: "#8B95A4",
+                color: "#A3ADBB",
               }}
             >
               {(() => {
@@ -967,7 +967,7 @@ export default function Momentum({
             {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => {
               const isSelected = moodFor(selectedKey).logged && moodFor(selectedKey).score === score;
               const color = MOOD_COLORS[score as number] as string;
-              const textColor = isSelected ? (score >= 8 ? "#0A0E1A" : "#EAF2FF") : "#8B95A4";
+              const textColor = isSelected ? (score >= 8 ? "#0A0E1A" : "#EAF2FF") : "#A3ADBB";
 
               return (
                 <button
@@ -977,7 +977,7 @@ export default function Momentum({
                     flex: 1,
                     height: 42,
                     borderRadius: 9,
-                    background: isSelected ? color : "rgba(17,24,39,0.5)",
+                    background: isSelected ? color : "rgba(44,56,80,0.5)",
                     border: isSelected ? `1px solid ${color}` : `1px solid ${accentA(0.14)}`,
                     color: textColor,
                     boxShadow: isSelected ? `0 0 14px ${hexA(color as string, 0.4)}` : "none",
@@ -991,14 +991,14 @@ export default function Momentum({
                     if (!isSelected) {
                       e.currentTarget.style.borderColor = accentBorder;
                       e.currentTarget.style.color = "#EAF2FF";
-                      e.currentTarget.style.background = "rgba(17,24,39,0.9)";
+                      e.currentTarget.style.background = "rgba(44,56,80,0.9)";
                     }
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
                       e.currentTarget.style.borderColor = accentA(0.14);
-                      e.currentTarget.style.color = "#8B95A4";
-                      e.currentTarget.style.background = "rgba(17,24,39,0.5)";
+                      e.currentTarget.style.color = "#A3ADBB";
+                      e.currentTarget.style.background = "rgba(44,56,80,0.5)";
                     }
                   }}
                 >
@@ -1015,7 +1015,7 @@ export default function Momentum({
             <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
               {habitsForSel.map((h) => {
                 const isDone = done.has(ck(h.id, selectedKey));
-                let nameCol = "#8B95A4",
+                let nameCol = "#A3ADBB",
                   rowBg = "rgba(255,255,255,0.012)",
                   rowBorder = `1px solid ${accentA(0.06)}`,
                   boxBg = "transparent",
@@ -1075,7 +1075,7 @@ export default function Momentum({
                           justifyContent: "center",
                           border: "none",
                           background: "transparent",
-                          color: "#3F4858",
+                          color: "#5A6579",
                           cursor: "pointer",
                           borderRadius: 7,
                           transition: "color .15s, background .15s",
@@ -1086,7 +1086,7 @@ export default function Momentum({
                             "rgba(148,163,184,0.08)";
                         }}
                         onMouseLeave={(e) => {
-                          e.currentTarget.style.color = "#3F4858";
+                          e.currentTarget.style.color = "#5A6579";
                           e.currentTarget.style.background = "transparent";
                         }}
                       >
@@ -1140,7 +1140,7 @@ export default function Momentum({
                 padding: "46px 20px 40px",
                 borderRadius: 14,
                 border: `1px dashed ${accentA(0.18)}`,
-                background: "rgba(17,24,39,0.4)",
+                background: "rgba(44,56,80,0.4)",
               }}
             >
               <div
@@ -1180,7 +1180,7 @@ export default function Momentum({
                 style={{
                   marginTop: 7,
                   fontSize: 14,
-                  color: "#6B7585",
+                  color: "#8994A5",
                   maxWidth: 300,
                   marginLeft: "auto",
                   marginRight: "auto",
@@ -1207,7 +1207,7 @@ export default function Momentum({
                   flex: 1,
                   padding: "14px 16px",
                   borderRadius: 11,
-                  background: "rgba(17,24,39,0.55)",
+                  background: "rgba(44,56,80,0.55)",
                   border: `1px dashed ${accentA(0.22)}`,
                   color: "#E5E9F0",
                   fontFamily: "'Geist', sans-serif",
@@ -1217,11 +1217,11 @@ export default function Momentum({
                 }}
                 onFocus={(e) => {
                   e.currentTarget.style.borderColor = accentBorder;
-                  e.currentTarget.style.background = "rgba(17,24,39,0.9)";
+                  e.currentTarget.style.background = "rgba(44,56,80,0.9)";
                 }}
                 onBlur={(e) => {
                   e.currentTarget.style.borderColor = accentA(0.22);
-                  e.currentTarget.style.background = "rgba(17,24,39,0.55)";
+                  e.currentTarget.style.background = "rgba(44,56,80,0.55)";
                 }}
               />
               <button
@@ -1281,7 +1281,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.16em",
-                  color: "#5C6675",
+                  color: "#7D8899",
                   marginTop: 4,
                 }}
               >
@@ -1304,7 +1304,7 @@ export default function Momentum({
               <svg width="13" height="16" viewBox="0 0 14 16" fill="none">
                 <path
                   d="M7 1C7 4 3 5 3 9.2C3 12.4 4.8 15 7 15C9.2 15 11 12.4 11 9.2C11 7.6 10.1 6.6 9.6 6.1C9.6 8 8 8.4 8 6.8C8 4.4 7 3 7 1Z"
-                  fill={hasStreak ? glow : "#3F4858"}
+                  fill={hasStreak ? glow : "#5A6579"}
                 />
               </svg>
               <span
@@ -1313,7 +1313,7 @@ export default function Momentum({
                   fontSize: 18,
                   fontWeight: 600,
                   lineHeight: 1,
-                  color: hasStreak ? glow : "#5C6675",
+                  color: hasStreak ? glow : "#7D8899",
                 }}
               >
                 {streak}
@@ -1323,7 +1323,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.12em",
-                  color: "#7A8494",
+                  color: "#95A0B0",
                 }}
               >
                 DAY STREAK
@@ -1336,7 +1336,7 @@ export default function Momentum({
             style={{
               padding: "20px 22px",
               borderRadius: 14,
-              background: "#111827",
+              background: "var(--surface)",
               border: `1px solid ${accentA(0.12)}`,
             }}
           >
@@ -1353,7 +1353,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.16em",
-                  color: "#5C6675",
+                  color: "#7D8899",
                 }}
               >
                 COMPLETION HEATMAP
@@ -1420,7 +1420,7 @@ export default function Momentum({
               marginTop: 14,
               padding: "20px 22px",
               borderRadius: 14,
-              background: "#111827",
+              background: "var(--surface)",
               border: `1px solid ${accentA(0.12)}`,
             }}
           >
@@ -1437,7 +1437,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.16em",
-                  color: "#5C6675",
+                  color: "#7D8899",
                 }}
               >
                 MOOD HEATMAP
@@ -1504,7 +1504,7 @@ export default function Momentum({
               marginTop: 14,
               padding: "20px 22px 22px",
               borderRadius: 14,
-              background: "#111827",
+              background: "var(--surface)",
               border: `1px solid ${accentA(0.12)}`,
             }}
           >
@@ -1520,7 +1520,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.16em",
-                  color: "#5C6675",
+                  color: "#7D8899",
                 }}
               >
                 WEEKLY COMPLETION
@@ -1530,7 +1530,7 @@ export default function Momentum({
                   fontFamily: "'Geist Mono', monospace",
                   fontSize: 10,
                   letterSpacing: "0.08em",
-                  color: "#4F5867",
+                  color: "#6A7587",
                 }}
               >
                 {weekRangeLabel}
@@ -1600,7 +1600,7 @@ export default function Momentum({
             padding: "18px 20px",
             borderRadius: 14,
             border: `1px dashed ${accentA(0.14)}`,
-            background: "rgba(17,24,39,0.35)",
+            background: "rgba(44,56,80,0.35)",
             display: "flex",
             alignItems: "center",
             gap: 16,
@@ -1641,8 +1641,8 @@ export default function Momentum({
                   fontSize: 9,
                   fontWeight: 600,
                   letterSpacing: "0.14em",
-                  color: "#5C6675",
-                  border: "1px solid rgba(92,102,117,0.4)",
+                  color: "#7D8899",
+                  border: "1px solid rgba(125,136,153,0.4)",
                   padding: "2px 7px",
                   borderRadius: 99,
                 }}
@@ -1650,7 +1650,7 @@ export default function Momentum({
                 SOON
               </span>
             </div>
-            <div style={{ marginTop: 3, fontSize: 13, color: "#5C6675" }}>
+            <div style={{ marginTop: 3, fontSize: 13, color: "#7D8899" }}>
               AI-generated insights across your habits and mood.
             </div>
           </div>
@@ -1660,9 +1660,9 @@ export default function Momentum({
               flex: "0 0 auto",
               padding: "10px 16px",
               borderRadius: 9,
-              border: "1px solid rgba(92,102,117,0.28)",
+              border: "1px solid rgba(125,136,153,0.28)",
               background: "rgba(255,255,255,0.02)",
-              color: "#4B5563",
+              color: "#66718A",
               fontFamily: "'Geist', sans-serif",
               fontSize: 13,
               fontWeight: 500,
@@ -1687,8 +1687,8 @@ const navBtn: React.CSSProperties = {
   justifyContent: "center",
   borderRadius: 9,
   border: `1px solid ${accentA(0.14)}`,
-  background: "rgba(17,24,39,0.5)",
-  color: "#8B95A4",
+  background: "rgba(44,56,80,0.5)",
+  color: "#A3ADBB",
   cursor: "pointer",
   transition: "border-color .15s, color .15s, background .15s",
 };
@@ -1702,7 +1702,7 @@ const calNavBtn: React.CSSProperties = {
   borderRadius: 7,
   border: `1px solid ${accentA(0.14)}`,
   background: "transparent",
-  color: "#8B95A4",
+  color: "#A3ADBB",
   cursor: "pointer",
 };
 
@@ -1711,14 +1711,14 @@ const calDowStyle: React.CSSProperties = {
   fontFamily: "'Geist Mono', monospace",
   fontSize: 9,
   letterSpacing: "0.06em",
-  color: "#3F4858",
+  color: "#5A6579",
 };
 
 const legendLabel: React.CSSProperties = {
   fontFamily: "'Geist Mono', monospace",
   fontSize: 9,
   letterSpacing: "0.08em",
-  color: "#4F5867",
+  color: "#6A7587",
 };
 
 function ChevronLeft({ small }: { small?: boolean }) {
