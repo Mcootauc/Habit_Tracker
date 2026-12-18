@@ -1,13 +1,11 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
-import { ACCENT, GLOW } from "@/lib/constants";
+import { getAuth } from "@/lib/supabase/server";
+import { ACCENT, GLOW, accentA, glowA } from "@/lib/constants";
 import LoginForm from "./login-form";
 
 export default async function LoginPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // proxy.ts already redirects signed-in users; this is a cheap local backstop.
+  const { user } = await getAuth();
 
   if (user) {
     redirect("/");
@@ -22,7 +20,7 @@ export default async function LoginPage() {
         justifyContent: "center",
         padding: "24px",
         background:
-          "radial-gradient(130% 90% at 50% -15%, rgba(45,212,255,0.07), rgba(10,14,26,0) 55%), #0A0E1A",
+          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgba(10,14,26,0) 55%), #0A0E1A`,
       }}
     >
       <div style={{ width: "100%", maxWidth: 360 }}>
@@ -61,7 +59,7 @@ export default async function LoginPage() {
             padding: "26px 24px 28px",
             borderRadius: 16,
             background: "#111827",
-            border: "1px solid rgba(59,130,246,0.12)",
+            border: `1px solid ${accentA(0.12)}`,
           }}
         >
           <div

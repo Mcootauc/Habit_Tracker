@@ -4,7 +4,7 @@ import { ArrowLeft, Pencil } from "lucide-react";
 import { MarkdownBody } from "@/components/notes/MarkdownBody";
 import { NoteStarToggle } from "@/components/notes/NoteStarToggle";
 import { DeleteNoteButton } from "@/components/notes/DeleteNoteButton";
-import { getNoteById } from "@/app/actions/notes";
+import { getNoteById } from "@/lib/data/notes";
 
 function formatDate(isoOrDateStr: string) {
   const isDateOnly = isoOrDateStr.length === 10 && isoOrDateStr.includes("-");

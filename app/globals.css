@@ -4,11 +4,15 @@
 :root {
   --background: #0a0e1a;
   --foreground: #e5e9f0;
+  /* --accent, --glow, --accent-rgb, --glow-rgb are set on <html> from
+     lib/constants.ts (THEME_CSS_VARS) so TS and CSS share one palette. */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-accent: var(--accent);
+  --color-glow: var(--glow);
   --font-sans: "Geist", system-ui, -apple-system, sans-serif;
   --font-mono: "Geist Mono", monospace;
 }
@@ -31,7 +35,7 @@ body {
 }
 
 ::selection {
-  background: rgba(45, 212, 255, 0.25);
+  background: rgb(var(--glow-rgb) / 0.25);
 }
 
 @keyframes checkpop {
@@ -50,7 +54,7 @@ body {
   height: 6px;
 }
 .mtm-strip::-webkit-scrollbar-thumb {
-  background: rgba(59, 130, 246, 0.22);
+  background: rgb(var(--accent-rgb) / 0.22);
   border-radius: 99px;
 }
 .mtm-strip::-webkit-scrollbar-track {

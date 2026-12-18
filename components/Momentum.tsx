@@ -15,7 +15,14 @@ import {
 import { addHabit, archiveHabit, toggleCompletion } from "@/app/actions/habits";
 import { setMood, clearMood } from "@/app/actions/mood";
 import type { HabitModel, CompletionModel, MoodModel } from "@/lib/types";
-import { MOOD_COLORS, MOOD_LABELS, DEFAULT_MOOD } from "@/lib/constants";
+import {
+  MOOD_COLORS,
+  MOOD_LABELS,
+  DEFAULT_MOOD,
+  hexA,
+  accentA,
+  glowA,
+} from "@/lib/constants";
 
 type Props = {
   habits: HabitModel[];
@@ -28,13 +35,6 @@ type Props = {
 };
 
 // ---- pure visual helpers (ported from the design) ----
-function hexA(hex: string, a: number): string {
-  const n = hex.replace("#", "");
-  const r = parseInt(n.slice(0, 2), 16);
-  const g = parseInt(n.slice(2, 4), 16);
-  const b = parseInt(n.slice(4, 6), 16);
-  return `rgba(${r},${g},${b},${a})`;
-}
 
 type Inten = { bg: string; border: string; glow: string };
 function intensity(pct: number, accent: string, glow: string): Inten {
@@ -42,7 +42,7 @@ function intensity(pct: number, accent: string, glow: string): Inten {
   if (L === 0)
     return {
       bg: "rgba(255,255,255,0.022)",
-      border: "1px solid rgba(59,130,246,0.08)",
+      border: `1px solid ${accentA(0.08)}`,
       glow: "none",
     };
   if (L === 1)
@@ -273,7 +273,7 @@ export default function Momentum({
     const isTd = key === todayKey;
     const inten = intensity(future ? 0 : pctFor(key), accent, glow);
     let bg = "transparent",
-      border = "1px solid rgba(59,130,246,0.09)",
+      border = `1px solid ${accentA(0.09)}`,
       glw = "none",
       op = "1",
       cursor = "pointer",
@@ -285,7 +285,7 @@ export default function Momentum({
     if (future) {
       op = "0.26";
       cursor = "not-allowed";
-      border = "1px solid rgba(59,130,246,0.05)";
+      border = `1px solid ${accentA(0.05)}`;
       barBg = "rgba(255,255,255,0.04)";
       barGlow = "none";
     } else if (isSel) {
@@ -364,7 +364,7 @@ export default function Momentum({
     const isSel = key === selectedKey;
     const isTd = key === todayKey;
     let bg = "transparent",
-      border = "1px solid rgba(59,130,246,0.07)",
+      border = `1px solid ${accentA(0.07)}`,
       col = "#9AA4B2",
       glw = "none",
       op = "1",
@@ -415,7 +415,7 @@ export default function Momentum({
         op = "1";
       if (future) {
         bg = "rgba(255,255,255,0.015)";
-        border = "1px solid rgba(59,130,246,0.04)";
+        border = `1px solid ${accentA(0.04)}`;
         glw = "none";
         op = "0.5";
       }
@@ -447,7 +447,7 @@ export default function Momentum({
 
       if (future) {
         mBg = "rgba(255,255,255,0.015)";
-        mBorder = "1px solid rgba(59,130,246,0.04)";
+        mBorder = `1px solid ${accentA(0.04)}`;
         mGlw = "none";
         mOp = "0.5";
         mTitle = `${monName(key)} ${dayNum(key)} · —`;
@@ -489,7 +489,7 @@ export default function Momentum({
       bg = "rgba(255,255,255,0.03)";
       glw = "none";
     } else if (bpct === 0) {
-      bg = "rgba(59,130,246,0.12)";
+      bg = accentA(0.12);
       glw = "none";
     } else {
       bg = "linear-gradient(180deg, " + glow + ", " + accent + ")";
@@ -528,7 +528,7 @@ export default function Momentum({
     e.currentTarget.style.background = "rgba(17,24,39,0.9)";
   };
   const navLeave = (e: React.MouseEvent<HTMLElement>) => {
-    e.currentTarget.style.borderColor = "rgba(59,130,246,0.14)";
+    e.currentTarget.style.borderColor = accentA(0.14);
     e.currentTarget.style.color = "#8B95A4";
     e.currentTarget.style.background = "rgba(17,24,39,0.5)";
   };
@@ -539,7 +539,7 @@ export default function Momentum({
         minHeight: "100vh",
         flex: 1,
         background:
-          "radial-gradient(130% 90% at 50% -15%, rgba(45,212,255,0.07), rgba(10,14,26,0) 55%), #0A0E1A",
+          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgba(10,14,26,0) 55%), #0A0E1A`,
         color: "#E5E9F0",
         fontFamily: "'Geist', system-ui, -apple-system, sans-serif",
         WebkitFontSmoothing: "antialiased",
@@ -555,7 +555,7 @@ export default function Momentum({
             justifyContent: "space-between",
             gap: 16,
             paddingBottom: 28,
-            borderBottom: "1px solid rgba(59,130,246,0.10)",
+            borderBottom: `1px solid ${accentA(0.10)}`,
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 11 }}>
@@ -655,7 +655,7 @@ export default function Momentum({
                       padding: "16px 16px 18px",
                       borderRadius: 14,
                       background: "#0E1424",
-                      border: "1px solid rgba(59,130,246,0.22)",
+                      border: `1px solid ${accentA(0.22)}`,
                       boxShadow: "0 20px 60px rgba(0,0,0,0.6)",
                     }}
                   >
@@ -830,7 +830,7 @@ export default function Momentum({
             padding: "22px 24px 24px",
             borderRadius: 14,
             background: "#111827",
-            border: "1px solid rgba(59,130,246,0.12)",
+            border: `1px solid ${accentA(0.12)}`,
           }}
         >
           <div
@@ -902,8 +902,8 @@ export default function Momentum({
               marginTop: 20,
               height: 10,
               borderRadius: 99,
-              background: "rgba(59,130,246,0.08)",
-              border: "1px solid rgba(59,130,246,0.10)",
+              background: accentA(0.08),
+              border: `1px solid ${accentA(0.10)}`,
               overflow: "hidden",
             }}
           >
@@ -978,7 +978,7 @@ export default function Momentum({
                     height: 42,
                     borderRadius: 9,
                     background: isSelected ? color : "rgba(17,24,39,0.5)",
-                    border: isSelected ? `1px solid ${color}` : "1px solid rgba(59,130,246,0.14)",
+                    border: isSelected ? `1px solid ${color}` : `1px solid ${accentA(0.14)}`,
                     color: textColor,
                     boxShadow: isSelected ? `0 0 14px ${hexA(color as string, 0.4)}` : "none",
                     fontFamily: "'Geist Mono', monospace",
@@ -996,7 +996,7 @@ export default function Momentum({
                   }}
                   onMouseLeave={(e) => {
                     if (!isSelected) {
-                      e.currentTarget.style.borderColor = "rgba(59,130,246,0.14)";
+                      e.currentTarget.style.borderColor = accentA(0.14);
                       e.currentTarget.style.color = "#8B95A4";
                       e.currentTarget.style.background = "rgba(17,24,39,0.5)";
                     }
@@ -1017,7 +1017,7 @@ export default function Momentum({
                 const isDone = done.has(ck(h.id, selectedKey));
                 let nameCol = "#8B95A4",
                   rowBg = "rgba(255,255,255,0.012)",
-                  rowBorder = "1px solid rgba(59,130,246,0.06)",
+                  rowBorder = `1px solid ${accentA(0.06)}`,
                   boxBg = "transparent",
                   boxBorder = "1px solid rgba(148,163,184,0.28)",
                   boxGlow = "none";
@@ -1139,7 +1139,7 @@ export default function Momentum({
                 textAlign: "center",
                 padding: "46px 20px 40px",
                 borderRadius: 14,
-                border: "1px dashed rgba(59,130,246,0.18)",
+                border: `1px dashed ${accentA(0.18)}`,
                 background: "rgba(17,24,39,0.4)",
               }}
             >
@@ -1152,9 +1152,9 @@ export default function Momentum({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "center",
-                  border: "1px solid rgba(45,212,255,0.30)",
-                  background: "rgba(45,212,255,0.06)",
-                  boxShadow: "0 0 22px rgba(45,212,255,0.12)",
+                  border: `1px solid ${glowA(0.30)}`,
+                  background: glowA(0.06),
+                  boxShadow: `0 0 22px ${glowA(0.12)}`,
                 }}
               >
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
@@ -1208,7 +1208,7 @@ export default function Momentum({
                   padding: "14px 16px",
                   borderRadius: 11,
                   background: "rgba(17,24,39,0.55)",
-                  border: "1px dashed rgba(59,130,246,0.22)",
+                  border: `1px dashed ${accentA(0.22)}`,
                   color: "#E5E9F0",
                   fontFamily: "'Geist', sans-serif",
                   fontSize: 15,
@@ -1220,7 +1220,7 @@ export default function Momentum({
                   e.currentTarget.style.background = "rgba(17,24,39,0.9)";
                 }}
                 onBlur={(e) => {
-                  e.currentTarget.style.borderColor = "rgba(59,130,246,0.22)";
+                  e.currentTarget.style.borderColor = accentA(0.22);
                   e.currentTarget.style.background = "rgba(17,24,39,0.55)";
                 }}
               />
@@ -1296,7 +1296,7 @@ export default function Momentum({
                 padding: "9px 14px",
                 borderRadius: 11,
                 background: hasStreak ? hexA(accent, 0.1) : "rgba(255,255,255,0.02)",
-                border: `1px solid ${hasStreak ? hexA(glow, 0.4) : "rgba(59,130,246,0.12)"
+                border: `1px solid ${hasStreak ? hexA(glow, 0.4) : accentA(0.12)
                   }`,
                 boxShadow: hasStreak ? "0 0 18px " + hexA(glow, 0.18) : "none",
               }}
@@ -1337,7 +1337,7 @@ export default function Momentum({
               padding: "20px 22px",
               borderRadius: 14,
               background: "#111827",
-              border: "1px solid rgba(59,130,246,0.12)",
+              border: `1px solid ${accentA(0.12)}`,
             }}
           >
             <div
@@ -1421,7 +1421,7 @@ export default function Momentum({
               padding: "20px 22px",
               borderRadius: 14,
               background: "#111827",
-              border: "1px solid rgba(59,130,246,0.12)",
+              border: `1px solid ${accentA(0.12)}`,
             }}
           >
             <div
@@ -1505,7 +1505,7 @@ export default function Momentum({
               padding: "20px 22px 22px",
               borderRadius: 14,
               background: "#111827",
-              border: "1px solid rgba(59,130,246,0.12)",
+              border: `1px solid ${accentA(0.12)}`,
             }}
           >
             <div
@@ -1599,7 +1599,7 @@ export default function Momentum({
             marginTop: 34,
             padding: "18px 20px",
             borderRadius: 14,
-            border: "1px dashed rgba(59,130,246,0.14)",
+            border: `1px dashed ${accentA(0.14)}`,
             background: "rgba(17,24,39,0.35)",
             display: "flex",
             alignItems: "center",
@@ -1616,8 +1616,8 @@ export default function Momentum({
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              border: "1px solid rgba(45,212,255,0.22)",
-              background: "rgba(45,212,255,0.05)",
+              border: `1px solid ${glowA(0.22)}`,
+              background: glowA(0.05),
             }}
           >
             <svg width="19" height="19" viewBox="0 0 24 24" fill="none">
@@ -1686,7 +1686,7 @@ const navBtn: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   borderRadius: 9,
-  border: "1px solid rgba(59,130,246,0.14)",
+  border: `1px solid ${accentA(0.14)}`,
   background: "rgba(17,24,39,0.5)",
   color: "#8B95A4",
   cursor: "pointer",
@@ -1700,7 +1700,7 @@ const calNavBtn: React.CSSProperties = {
   alignItems: "center",
   justifyContent: "center",
   borderRadius: 7,
-  border: "1px solid rgba(59,130,246,0.14)",
+  border: `1px solid ${accentA(0.14)}`,
   background: "transparent",
   color: "#8B95A4",
   cursor: "pointer",

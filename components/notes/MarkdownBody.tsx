@@ -14,7 +14,7 @@ export function MarkdownBody({ content }: { content: string }) {
         prose-p:text-foreground/75 prose-p:leading-relaxed
         prose-li:text-foreground/75
         prose-strong:text-foreground
-        prose-a:text-[#3B82F6] prose-a:no-underline hover:prose-a:underline
+        prose-a:text-accent prose-a:no-underline hover:prose-a:underline
         prose-blockquote:border-l-white/15 prose-blockquote:text-foreground/60
         prose-hr:border-white/10
         prose-code:rounded-md prose-code:bg-white/[0.06] prose-code:px-1.5 prose-code:py-0.5 prose-code:text-[13px] prose-code:font-normal prose-code:before:content-none prose-code:after:content-none

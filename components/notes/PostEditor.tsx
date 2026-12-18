@@ -66,9 +66,9 @@ export function PostEditor({
             onClick={() => setStarred((s) => !s)}
             aria-label={starred ? "Unstar" : "Star"}
             aria-pressed={starred}
-            className="shrink-0 rounded-md p-1.5 text-foreground/30 transition-colors hover:text-[#3B82F6]"
+            className="shrink-0 rounded-md p-1.5 text-foreground/30 transition-colors hover:text-accent"
           >
-            <Star size={20} fill={starred ? "#3B82F6" : "none"} className={starred ? "text-[#3B82F6]" : ""} />
+            <Star size={20} fill={starred ? "var(--accent)" : "none"} className={starred ? "text-accent" : ""} />
           </button>
         </div>
 
@@ -129,7 +129,7 @@ export function PostEditor({
             type="button"
             onClick={handleSave}
             disabled={isSaving}
-            className="rounded-lg bg-[#3B82F6] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4f8ff8] disabled:opacity-50"
+            className="rounded-lg bg-accent px-4 py-2 text-sm font-medium text-background transition-colors hover:bg-glow disabled:opacity-50"
           >
             {isSaving ? "Saving…" : mode === "create" ? "Save Post" : "Update Post"}
           </button>

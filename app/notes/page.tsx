@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { NotesGrid } from "@/components/notes/NotesGrid";
-import { getNotes } from "@/app/actions/notes";
+import { listNotes } from "@/lib/data/notes";
 
 export const metadata = {
   title: "Notes - Momentum",
@@ -9,8 +9,8 @@ export const metadata = {
 
 export default async function NotesHomePage() {
   const [starred, recent] = await Promise.all([
-    getNotes({ starredOnly: true, limit: 1000 }), // no limit for starred per requirements (passed undefined/large number)
-    getNotes({ starredOnly: false, limit: 10 }),
+    listNotes({ starredOnly: true, limit: 1000 }), // no limit for starred per requirements (passed undefined/large number)
+    listNotes({ starredOnly: false, limit: 10 }),
   ]);
 
   return (
@@ -20,7 +20,7 @@ export default async function NotesHomePage() {
           <h1 className="text-2xl font-semibold text-foreground">Notes</h1>
           <Link
             href="/notes/create"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4f8ff8]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-background transition-colors hover:bg-glow"
           >
             <Plus size={16} />
             Create Post

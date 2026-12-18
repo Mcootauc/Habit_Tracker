@@ -1,6 +1,7 @@
 import "highlight.js/styles/github-dark.css";
 import type { Metadata } from "next";
 import { NotesTopBar } from "@/components/notes/NotesTopBar";
+import { THEME_CSS_VARS } from "@/lib/constants";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -14,7 +15,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="h-full antialiased">
+    <html
+      lang="en"
+      className="h-full antialiased"
+      style={THEME_CSS_VARS as React.CSSProperties}
+    >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link

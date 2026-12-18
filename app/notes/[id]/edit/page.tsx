@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import { getNoteById } from "@/app/actions/notes";
+import { getNoteById } from "@/lib/data/notes";
 import EditNoteClientPage from "./EditNoteClientPage";
 
 export default async function EditNotePage(props: { params: Promise<{ id: string }> }) {

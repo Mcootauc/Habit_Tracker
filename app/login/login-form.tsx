@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { signIn, type SignInState } from "@/app/actions/auth";
-import { ACCENT, GLOW } from "@/lib/constants";
+import { ACCENT, GLOW, accentA } from "@/lib/constants";
 
 const initialState: SignInState = { error: null };
 
@@ -96,7 +96,7 @@ const inputStyle: React.CSSProperties = {
   padding: "13px 14px",
   borderRadius: 11,
   background: "rgba(17,24,39,0.55)",
-  border: "1px solid rgba(59,130,246,0.22)",
+  border: `1px solid ${accentA(0.22)}`,
   color: "#E5E9F0",
   fontFamily: "'Geist', sans-serif",
   fontSize: 15,
