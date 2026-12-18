@@ -2,14 +2,15 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #0a0e1a;
   --foreground: #e5e9f0;
-  /* --accent, --glow, --accent-rgb, --glow-rgb are set on <html> from
-     lib/constants.ts (THEME_CSS_VARS) so TS and CSS share one palette. */
+  /* --accent, --glow, --background, --surface (and their -rgb variants) are
+     set on <html> from lib/constants.ts (THEME_CSS_VARS) so TS and CSS share
+     one palette. */
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
   --color-accent: var(--accent);
   --color-glow: var(--glow);

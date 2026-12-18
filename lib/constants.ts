@@ -5,6 +5,10 @@
 // --accent-rgb / --glow-rgb for alpha), which globals.css and Tailwind use.
 export const ACCENT = "#73AEEB";
 export const GLOW = "#A6D4FF";
+// Page background and raised-card surface: a lifted slate-navy in the same
+// hue family as ACCENT (ACCENT on BACKGROUND ≈ 6.9:1 contrast).
+export const BACKGROUND = "#1A2233";
+export const SURFACE = "#232D42";
 
 function hexToRgb(hex: string): [number, number, number] {
   const n = hex.replace("#", "");
@@ -32,12 +36,15 @@ export const THEME_CSS_VARS = {
   "--glow": GLOW,
   "--accent-rgb": hexToRgb(ACCENT).join(" "),
   "--glow-rgb": hexToRgb(GLOW).join(" "),
+  "--background": BACKGROUND,
+  "--background-rgb": hexToRgb(BACKGROUND).join(" "),
+  "--surface": SURFACE,
 } as Record<string, string>;
 export const PULSE_ON_COMPLETE = true;
 
 export const MOOD_COLORS = [
   null,       // 0 — unused; absence of a rating renders as the "empty" style
-  "#1C1620",  // 1  worst
+  "#2A1A2E",  // 1  worst (kept distinct from BACKGROUND)
   "#33203C",  // 2
   "#4E2B54",  // 3
   "#6B3D62",  // 4

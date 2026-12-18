@@ -20,7 +20,7 @@ export default async function LoginPage() {
         justifyContent: "center",
         padding: "24px",
         background:
-          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgba(10,14,26,0) 55%), #0A0E1A`,
+          `radial-gradient(130% 90% at 50% -15%, ${glowA(0.07)}, rgb(var(--background-rgb) / 0) 55%), var(--background)`,
       }}
     >
       <div style={{ width: "100%", maxWidth: 360 }}>
@@ -58,7 +58,7 @@ export default async function LoginPage() {
           style={{
             padding: "26px 24px 28px",
             borderRadius: 16,
-            background: "#111827",
+            background: "var(--surface)",
             border: `1px solid ${accentA(0.12)}`,
           }}
         >
@@ -72,7 +72,7 @@ export default async function LoginPage() {
           >
             Sign in
           </div>
-          <div style={{ fontSize: 13.5, color: "#6B7585", marginBottom: 20 }}>
+          <div style={{ fontSize: 13.5, color: "#8994A5", marginBottom: 20 }}>
             Welcome back. Keep your momentum going.
           </div>
           <LoginForm />
