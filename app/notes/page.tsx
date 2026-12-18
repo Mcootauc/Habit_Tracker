@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
 import { NotesGrid } from "@/components/notes/NotesGrid";
-import { getNotes } from "@/app/actions/notes";
+import { listNotes } from "@/lib/data/notes";
 
 export const metadata = {
   title: "Notes - Momentum",
@@ -9,8 +9,8 @@ export const metadata = {
 
 export default async function NotesHomePage() {
   const [starred, recent] = await Promise.all([
-    getNotes({ starredOnly: true, limit: 1000 }), // no limit for starred per requirements (passed undefined/large number)
-    getNotes({ starredOnly: false, limit: 10 }),
+    listNotes({ starredOnly: true, limit: 1000 }), // no limit for starred per requirements (passed undefined/large number)
+    listNotes({ starredOnly: false, limit: 10 }),
   ]);
 
   return (

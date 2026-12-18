@@ -1,7 +1,8 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { createClient, requireUser } from "@/lib/supabase/server";
+import { requireUser } from "@/lib/supabase/server";
+import { listNotes } from "@/lib/data/notes";
 import type { Note } from "@/lib/types";
 
 export type ActionResult<T = void> = 
@@ -83,55 +84,14 @@ export async function toggleStar(id: string, isStarred: boolean): Promise<Action
   return { ok: true, data: undefined };
 }
 
-export async function getNotes({
-  starredOnly = false,
-  limit = 10,
-  cursor,
-}: {
-  starredOnly?: boolean;
-  limit?: number;
-  cursor?: string; // ISO date string
-} = {}): Promise<Note[]> {
-  const { supabase, user } = await requireUser();
-
-  let query = supabase
-    .from("notes")
-    .select("*")
-    .eq("user_id", user.id)
-    .order("created_at", { ascending: false });
-
-  if (starredOnly) {
-    query = query.eq("starred", true);
-  } else {
-    query = query.eq("starred", false);
-  }
-
-  if (limit) {
-    query = query.limit(limit);
-  }
-
-  if (cursor) {
-    query = query.lt("created_at", cursor);
-  }
-
-  const { data, error } = await query;
-  
-  if (error) throw new Error(error.message);
-  return data as Note[];
-}
-
-export async function getNoteById(id: string): Promise<Note | null> {
-  const { supabase, user } = await requireUser();
-
-  const { data, error } = await supabase
-    .from("notes")
-    .select("*")
-    .eq("id", id)
-    .eq("user_id", user.id)
-    .maybeSingle();
-
-  if (error) throw new Error(error.message);
-  return data as Note | null;
+/**
+ * Client-callable "load more" for NotesGrid. Server Components should import
+ * `listNotes` from `@/lib/data/notes` directly instead.
+ */
+export async function getNotes(
+  options: Parameters<typeof listNotes>[0] = {},
+): Promise<Note[]> {
+  return listNotes(options);
 }
 
 export async function deleteNote(id: string): Promise<ActionResult> {

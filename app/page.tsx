@@ -1,15 +1,13 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { todayPT, toPTDateKey } from "@/lib/date";
 import { ACCENT, GLOW, PULSE_ON_COMPLETE } from "@/lib/constants";
 import type { HabitModel, CompletionModel, MoodModel } from "@/lib/types";
 import Momentum from "@/components/Momentum";
 
 export default async function Home() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // Defense in depth behind proxy.ts; verified locally, so it's nearly free.
+  const { supabase, user } = await getAuth();
 
   if (!user) {
     redirect("/login");

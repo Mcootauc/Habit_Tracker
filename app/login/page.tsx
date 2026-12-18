@@ -1,13 +1,11 @@
 import { redirect } from "next/navigation";
-import { createClient } from "@/lib/supabase/server";
+import { getAuth } from "@/lib/supabase/server";
 import { ACCENT, GLOW } from "@/lib/constants";
 import LoginForm from "./login-form";
 
 export default async function LoginPage() {
-  const supabase = await createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
+  // proxy.ts already redirects signed-in users; this is a cheap local backstop.
+  const { user } = await getAuth();
 
   if (user) {
     redirect("/");
