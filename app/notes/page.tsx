@@ -20,7 +20,7 @@ export default async function NotesHomePage() {
           <h1 className="text-2xl font-semibold text-foreground">Notes</h1>
           <Link
             href="/notes/create"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[#3B82F6] px-3.5 py-2 text-sm font-medium text-white transition-colors hover:bg-[#4f8ff8]"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-accent px-3.5 py-2 text-sm font-medium text-background transition-colors hover:bg-glow"
           >
             <Plus size={16} />
             Create Post

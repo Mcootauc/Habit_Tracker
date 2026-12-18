@@ -74,13 +74,13 @@ export function NoteCard({ note, onToggleStar, onDelete }: NoteCardProps) {
         disabled={isPending || isDeleting}
         aria-label={optimisticStarred ? "Unstar note" : "Star note"}
         aria-pressed={optimisticStarred}
-        className="absolute right-3 top-3 rounded-md p-1 text-foreground/30 transition-colors hover:text-[#3B82F6] disabled:opacity-50"
+        className="absolute right-3 top-3 rounded-md p-1 text-foreground/30 transition-colors hover:text-accent disabled:opacity-50"
       >
         <Star
           size={16}
           strokeWidth={2}
-          fill={optimisticStarred ? "#3B82F6" : "none"}
-          className={optimisticStarred ? "text-[#3B82F6]" : ""}
+          fill={optimisticStarred ? "var(--accent)" : "none"}
+          className={optimisticStarred ? "text-accent" : ""}
         />
       </button>
 

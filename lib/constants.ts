@@ -1,6 +1,38 @@
 // Visual theme constants from the Momentum design.
-export const ACCENT = "#3B82F6";
-export const GLOW = "#2DD4FF";
+// ACCENT is the main theme color; GLOW is its lighter, slightly cooler partner
+// used for highlights, gradients and glows. These are the single source of
+// truth: app/layout.tsx exposes them to CSS as --accent / --glow (and
+// --accent-rgb / --glow-rgb for alpha), which globals.css and Tailwind use.
+export const ACCENT = "#73AEEB";
+export const GLOW = "#A6D4FF";
+
+function hexToRgb(hex: string): [number, number, number] {
+  const n = hex.replace("#", "");
+  return [
+    parseInt(n.slice(0, 2), 16),
+    parseInt(n.slice(2, 4), 16),
+    parseInt(n.slice(4, 6), 16),
+  ];
+}
+
+/** `#rrggbb` + alpha → `rgba(r,g,b,a)`. */
+export function hexA(hex: string, a: number): string {
+  const [r, g, b] = hexToRgb(hex);
+  return `rgba(${r},${g},${b},${a})`;
+}
+
+/** Theme accent at the given opacity. */
+export const accentA = (a: number) => hexA(ACCENT, a);
+/** Theme glow at the given opacity. */
+export const glowA = (a: number) => hexA(GLOW, a);
+
+/** CSS custom properties applied on <html> so stylesheets share the palette. */
+export const THEME_CSS_VARS = {
+  "--accent": ACCENT,
+  "--glow": GLOW,
+  "--accent-rgb": hexToRgb(ACCENT).join(" "),
+  "--glow-rgb": hexToRgb(GLOW).join(" "),
+} as Record<string, string>;
 export const PULSE_ON_COMPLETE = true;
 
 export const MOOD_COLORS = [
